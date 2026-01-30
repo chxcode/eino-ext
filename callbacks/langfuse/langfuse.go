@@ -594,6 +594,24 @@ func (c *CallbackHandler) OnEndWithStreamOutput(ctx context.Context, info *callb
 	return ctx
 }
 
+// ReportOutput updates the trace with the final output
+//
+// Parameters:
+//   - ctx: The context (not used but kept for consistency)
+//   - traceID: The trace ID to update
+//   - output: The output string to record
+func (c *CallbackHandler) ReportOutput(ctx context.Context, traceID string, output string) {
+	err := c.cli.EndTrace(&langfuse.TraceEventBody{
+		BaseEventBody: langfuse.BaseEventBody{
+			ID: traceID,
+		},
+		Output: output,
+	})
+	if err != nil {
+		log.Printf("output end trace fail: %v, traceID: %s", err, traceID)
+	}
+}
+
 func (c *CallbackHandler) getOrInitState(ctx context.Context, curName string) (context.Context, *langfuseState) {
 	state := ctx.Value(langfuseStateKey{})
 	if state != nil {
