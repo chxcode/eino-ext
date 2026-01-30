@@ -110,6 +110,20 @@ func (mr *MockLangfuseMockRecorder) CreateTrace(body interface{}) *gomock.Call {
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "CreateTrace", reflect.TypeOf((*MockLangfuse)(nil).CreateTrace), body)
 }
 
+// EndTrace mocks base method.
+func (m *MockLangfuse) EndTrace(body *langfuse.TraceEventBody) error {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "EndTrace", body)
+	ret0, _ := ret[0].(error)
+	return ret0
+}
+
+// EndTrace indicates an expected call of EndTrace.
+func (mr *MockLangfuseMockRecorder) EndTrace(body interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "EndTrace", reflect.TypeOf((*MockLangfuse)(nil).EndTrace), body)
+}
+
 // EndGeneration mocks base method.
 func (m *MockLangfuse) EndGeneration(body *langfuse.GenerationEventBody) error {
 	m.ctrl.T.Helper()
